@@ -1,0 +1,28 @@
+User-agent: *
+Allow: /
+Disallow: /docs/
+Disallow: /server.py
+Disallow: /404.html
+
+# AI / LLM crawlers are welcome (see /llms.txt)
+User-agent: GPTBot
+Allow: /
+Disallow: /docs/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /docs/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /docs/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /docs/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /docs/
+
+Sitemap: https://buffalosadventures.com/sitemap.xml
