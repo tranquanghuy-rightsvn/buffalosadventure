@@ -43,6 +43,7 @@ DESC = {
     "/tour-xem-67/hue-e-bike-tour/": "2-day Hue to Hoi An e-bike tour: Lang Co lagoon, the Hai Van Pass made easy, An Bang beach swim and a sunset boat ride on the Thu Bon River. 316 USD per person.",
     "/tour-xem-68/hoi-an-bicycle--basket-boat-/": "Half-day Hoi An bike tour and basket boat ride in Cam Thanh coconut village: easy cycling, real local life and a Thu Bon River boat trip. 38 USD per person.",
     "/tour-xem-69/hoi-an-mountain-bike-ride/": "Hoi An mountain bike tour on 34–47 km of flat village roads and dirt trails, with lunch and an optional Thu Bon River boat trip back. Small group, 65 USD.",
+    "/blog/": "Hoi An cycling stories, travel tips and route notes from Buffalo's Adventures: what to see, when to ride and how to plan a bike tour in Central Vietnam.",
     "/404.html": "Page not found on Buffalo's Adventures.",
 }
 _home = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
@@ -51,6 +52,7 @@ for _u, _d in re.findall(r'<h3 class="tour__title"><a href="([^"]+)">.*?</h3>\s*
 CRUMB_PARENT = {  # url prefix -> (name, url) for the middle breadcrumb
     "/tour-xem-": ("Tours", "/#tours"),
     "/tour-options/": ("Tour Options", "/#styles"),
+    "/blog/": ("Blog", "/blog/"),
 }
 
 
@@ -172,7 +174,7 @@ def build(rel, src):
         if canon_path != "/":
             crumbs = [("Home", "/")]
             for pre, mid in CRUMB_PARENT.items():
-                if canon_path.startswith(pre):
+                if canon_path.startswith(pre) and canon_path != mid[1]:
                     crumbs.append(mid)
             crumbs.append((page_name, canon_path))
             page["breadcrumb"] = {"@type": "BreadcrumbList", "itemListElement": [
@@ -207,6 +209,8 @@ GTM_BODY = (f'{G0}<noscript><iframe src="https://www.googletagmanager.com/ns.htm
 
 pages = []
 for dp, _, fs in os.walk(ROOT):
+    if os.path.relpath(dp, ROOT).split(os.sep)[0] in ("admin", "vendor"):
+        continue  # CMS admin shell (noindex, hand-written) + TinyMCE
     for f in fs:
         if f.endswith(".html"):
             pages.append(os.path.relpath(os.path.join(dp, f), ROOT))
@@ -318,7 +322,7 @@ Buffalo's Adventures is based in Hoi An (Quang Nam, Vietnam). The same local tea
 
 ## Optional
 
-{sec(lambda u: u == '/photos/')}
+{sec(lambda u: u == '/photos/' or u.startswith('/blog/'))}
 - [Sitemap]({SITE}/sitemap.xml)
 """)
 print(len(pages), "pages processed;", len(info), "URLs in sitemap")

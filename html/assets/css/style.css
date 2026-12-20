@@ -383,3 +383,24 @@ p{margin:0 0 16px}
 .phero--tall{min-height:600px}
 .phero--tall .phero__bg{object-position:center 75%}
 @media (max-width:760px){.phero--tall{min-height:440px}}
+
+/* Rich content from the CMS editor (tour itinerary + blog posts) */
+.prose img{max-width:100%;height:auto}
+.prose figure{margin:28px 0}
+.prose figure img{display:block;width:100%;border-radius:var(--radius)}
+.prose figcaption{font-size:14px;line-height:21px;color:var(--muted);text-align:center;margin-top:10px}
+.prose h2:not(.prose__h){font-size:28px;line-height:1.25;color:var(--navy-deep);margin:40px 0 14px}
+.prose h3{font-size:22px;line-height:1.3;color:var(--navy-deep);margin:32px 0 10px}
+.prose h4{font-size:18px;line-height:1.35;color:var(--navy-deep);margin:26px 0 8px}
+.prose ul:not(.ticks),.prose ol{padding-left:24px;margin:0 0 18px}
+.prose ul:not(.ticks) li,.prose ol li{font-size:17px;line-height:27px;margin-bottom:6px}
+.prose table{width:100%;border-collapse:collapse;margin:0 0 22px;font-size:15px}
+.prose th,.prose td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.prose blockquote{margin:24px 0;padding:4px 0 4px 20px;border-left:3px solid var(--brand);color:var(--navy-deep)}
+
+/* Blog */
+.blog-empty{grid-column:1/-1;text-align:center;font-size:17px;color:var(--muted);margin:24px 0}
+.blog-empty a{color:var(--navy);font-weight:700}
+.post-wrap{max-width:780px;margin:0 auto}
+.post-back{margin-top:40px;font-size:15px;font-weight:700}
+.post-back a{color:var(--navy)}

@@ -4,3 +4,7 @@ node_modules/
 __pycache__/
 .env*
 .impeccable/
+
+# CMS Google Apps Script (đẩy bằng clasp, không track git)
+gas/
+.clasp.json

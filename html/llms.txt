@@ -45,5 +45,6 @@ Buffalo's Adventures is based in Hoi An (Quang Nam, Vietnam). The same local tea
 
 ## Optional
 
+- [Blog – Hoi An Cycling Stories & Travel Tips](https://buffalosadventures.com/blog/): Hoi An cycling stories, travel tips and route notes from Buffalo's Adventures: what to see, when to ride and how to plan a bike tour in Central Vietnam.
 - [Photos of Our Vietnam Bike Tours](https://buffalosadventures.com/photos/): See photos from our Vietnam bike tours: Hoi An countryside and islands, My Son, Hai Van Pass, Hue, the Mekong Delta and national park trekking adventures.
 - [Sitemap](https://buffalosadventures.com/sitemap.xml)

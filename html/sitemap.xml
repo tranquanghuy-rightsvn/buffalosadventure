@@ -148,6 +148,13 @@
     <image:image><image:loc>https://www.experiencetravelgroup.com/wp-content/uploads/2025/07/Ninh-Binh-0986-scaled.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://buffalosadventures.com/blog/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://vietnamdiscovery.com/wp-content/uploads/2020/07/Vietnam-cycling-tours.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://buffalosadventures.com/photos/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
