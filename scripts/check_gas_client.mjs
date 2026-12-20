@@ -102,7 +102,7 @@ function makeContext(lsSeed) {
       if (prop === "withFailureHandler" || prop === "withUserObject") return () => makeRun(onOk);
       if (prop === "boot" && bootRole) return () => onOk && onOk({
         me: { email: "me@example.com", role: bootRole },
-        perms: { editSite: bootRole !== "editor", manageTours: bootRole !== "editor", writeBlog: true,
+        perms: { editSite: bootRole !== "editor", manageTours: bootRole !== "editor", writeBlog: true, manageLeads: bootRole !== "editor",
                  manageAdmins: bootRole === "root", assignRoles: bootRole === "root" ? ["root", "admin", "editor"] : [] },
         cfg: { siteBaseUrl: "https://example.com", rawBase: "https://raw.example.com/html", pages: [{ slug: "home", label: "Trang chủ", url: "/" },
                { slug: "a", label: "A", url: "/a/" }] },

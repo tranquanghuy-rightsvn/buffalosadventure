@@ -21,13 +21,14 @@ nút "Chèn ảnh" theo mẫu xevip (chốt với chủ dự án 20/12/2026).
   `1riF5JXREiTGgtuejOMl5Ag_2eIOV2eyL140wcVd1MKc18T1q5hxzKGim`, deployment `/exec`:
   `AKfycbyjkfSDF1VQ8rk2_synO0laQpGM7hGcyMr7555AwQozAFTLrUTD49VvG1RdkI6PsdQ5`.
 
-Phạm vi CMS (đúng 4 mục):
+Phạm vi CMS (đúng 5 mục):
 1. **Giao diện website** — sửa chữ + đổi ảnh trực tiếp trên các trang tĩnh có sẵn (mục III).
 2. **Tour** — thêm / sửa / xoá tour (mục IV).
 3. **Blog** — viết / sửa / xoá bài (mục V).
-4. **Quản trị viên** (mục II).
+4. **Liên hệ** — yêu cầu khách gửi từ form "Plan your trip" (mục V-b).
+5. **Quản trị viên** (mục II).
 
-Không làm: form liên hệ (`#contactForm` vẫn là bản demo, không gửi đi đâu), title/meta SEO của
+Không làm: title/meta SEO của
 trang tĩnh, menu/header, link liên hệ (WhatsApp, email).
 
 ## I. Đăng nhập
@@ -50,6 +51,7 @@ trang tĩnh, menu/header, link liên hệ (WhatsApp, email).
 | Blog — viết / sửa / xoá | ✅ | ✅ | ✅ |
 | Tour — thêm / sửa / xoá | ✅ | ✅ | — |
 | Giao diện website (chữ, ảnh, footer) | ✅ | ✅ | — |
+| Liên hệ — xem / đánh dấu đã xử lý / xoá | ✅ | ✅ | — |
 | Quản trị viên — xem / thêm / đổi vai trò / xoá | mọi vai trò (root/admin/editor) | — | — |
 
 Không ai tự đổi vai trò / xoá chính mình; không ai đụng được chủ script.
@@ -127,6 +129,22 @@ Không ai tự đổi vai trò / xoá chính mình; không ai đụng được c
   BlogPosting), sitemap.
 - **Xoá**: xoá trang bài + thẻ ở `/blog/` + sitemap. Không xoá ảnh. Bắt buộc xác nhận.
 
+## V-b. Form liên hệ (chốt 20/12/2026)
+
+- Form `#contactForm` ở `/contact-us/` (+ bản trùng `/tin-34/contact-us/`). `html/assets/js/main.js` gửi
+  `fetch(CMS_URL, POST, body = JSON chuỗi)` — Content-Type text/plain, né CORS preflight. `CMS_URL` trong
+  main.js = URL `/exec` của web app này.
+- Dữ liệu gửi: `name`, `email` (bắt buộc), `type`, `tour` (gửi CHỮ hiển thị của lựa chọn, không gửi id),
+  `date`, `people`, `message`, `page`.
+- `doPost` lưu 1 dòng vào sheet `Leads` (LockService) rồi gửi mail (MailApp) tới Script Property
+  `EMAIL_NOTIFY` (1 hoặc nhiều email, cách nhau dấu phẩy), replyTo = email khách. Chưa có EMAIL_NOTIFY
+  thì vẫn lưu, không gửi mail; mail lỗi cũng không làm hỏng việc lưu. Dùng chung quota MailApp
+  (~100/ngày) với mã đăng nhập.
+- KHÔNG có chống spam (chủ dự án chốt: không cần honeypot / giới hạn tần suất).
+- Khách thấy thông báo xanh khi gửi được; lỗi thì thông báo đỏ kèm WhatsApp.
+- CMS mục **Liên hệ**: lọc Chưa xử lý / Đã xử lý / Tất cả, tìm kiếm, nút Đã xử lý / Mở lại, Xoá
+  (có xác nhận). Mới nhất lên đầu.
+
 ## VI. Ảnh (Tour + Blog)
 
 - Nén trình duyệt: cạnh dài ≤ 1600px, JPEG 0.85. Ảnh CHƯA tải lên lúc chọn — nằm tạm trong form
@@ -139,7 +157,7 @@ Không ai tự đổi vai trò / xoá chính mình; không ai đụng được c
 
 ## VII. UX chung
 
-- Sidebar (Giao diện website · Tour · Blog · Quản trị viên · Xem website · Đăng xuất); mục không
+- Sidebar (Giao diện website · Tour · Blog · Liên hệ · Quản trị viên · Xem website · Đăng xuất); mục không
   thuộc quyền bị ẩn. < 760px sidebar lên trên.
 - Modal xác nhận (Huỷ/Đồng ý) + modal thông báo (Đóng), không alert()/confirm() native.
 - Mọi nút async: disable + spinner, tự phục hồi khi lỗi. Mở tour/bài để sửa: loading giữa màn hình
@@ -155,6 +173,7 @@ Không ai tự đổi vai trò / xoá chính mình; không ai đụng được c
 
 - Spreadsheet `Buffalo's Adventures — CMS Data` (tự tạo lần đầu, id ở `SPREADSHEET_ID`):
   sheet `Admins`: cột `email | role | added_by | added_at`, role ∈ `root|admin|editor`.
+  sheet `Leads`: cột `id | created_at | name | email | tour | type | date | people | message | page | done | handled_by`.
 - GitHub: `html/**/*.html`, `html/sitemap.xml`, `html/llms.txt`, `html/assets/img/cms/**`.
 - Độ trễ từ lúc Lưu tới lúc thấy trên site: ~1–2 phút.
 
@@ -169,6 +188,7 @@ Không ai tự đổi vai trò / xoá chính mình; không ai đụng được c
 | `GITHUB_TOKEN` | ✅ | PAT ghi được repo `tranquanghuy-rightsvn/buffalosadventure` (fine-grained: Contents read & write) |
 | `GITHUB_OWNER` / `GITHUB_REPO` / `GITHUB_BRANCH` | — | mặc định `tranquanghuy-rightsvn` / `buffalosadventure` / `master` |
 | `SITE_BASE_URL` | — | mặc định `https://buffalosadventures.com` |
+| `EMAIL_NOTIFY` | nên có | email nhận báo khi khách gửi form liên hệ (nhiều email: cách nhau dấu phẩy) |
 | `SPREADSHEET_ID` | tự sinh | |
 
 ## XI. Cài đặt / deploy
