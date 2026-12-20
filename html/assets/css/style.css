@@ -404,3 +404,20 @@ p{margin:0 0 16px}
 .post-wrap{max-width:780px;margin:0 auto}
 .post-back{margin-top:40px;font-size:15px;font-weight:700}
 .post-back a{color:var(--navy)}
+
+/* Brief Itinerary (tour pages): photo + collapsible itinerary */
+.brief{margin:34px 0 8px}
+.brief__img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius);margin-bottom:6px}
+.brief__more{border-top:1px solid var(--line)}
+.brief__img+.brief__more{border-top:0}
+.brief__more>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 14px;font-size:15px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--navy)}
+.brief__more>summary::-webkit-details-marker{display:none}
+.brief__more>summary::after{content:"+";flex:none;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:24px;line-height:1;font-weight:400;letter-spacing:0;transition:transform .25s ease,background .2s}
+.brief__more[open]>summary::after{content:"−"}
+.brief__more>summary:hover::after{transform:scale(1.1);background:var(--brand)}
+.brief__more>summary:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.brief__body{padding:0 0 20px;animation:briefIn .35s ease}
+.brief__body>:first-child{margin-top:4px}
+.brief__body .prose__h:first-child{border-top:0;padding-top:0}
+@keyframes briefIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.brief__body{animation:none}.brief__more>summary::after{transition:none}}

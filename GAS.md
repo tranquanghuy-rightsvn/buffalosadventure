@@ -73,7 +73,6 @@ Không ai tự đổi vai trò / xoá chính mình; không ai đụng được c
     nút, link ra ngoài/tel/mailto/WhatsApp, svg, phần aria-hidden, lightbox.
   - **Thêm trang tĩnh mới → thêm vào PAGES của cms_tag.py + Code.js rồi chạy
     `python3 scripts/cms_tag.py`.**
-- Nội dung trang tour cũ: ô Nội dung chứa mọi thứ sau breadcrumb (kể cả đoạn `prose__lead` nếu có).
   Đường dẫn tour cũ (vd `hoi-an-countryside--island-discovery`) giữ nguyên — server luôn dùng slug cũ.
 - Thanh B / I / U / Xoá định dạng; ô `data-cms-t` được in đậm thì `saveContent` đổi thành `data-cms-h`.
   HTML gửi lên được lọc (`sanitizeInline_`).
@@ -95,9 +94,17 @@ Không ai tự đổi vai trò / xoá chính mình; không ai đụng được c
   mở đầu trang tour) · **Tiêu đề SEO** (`<title>` = "<Tiêu đề SEO> | Buffalo's Adventures"; trống =
   tên tour — giữ được tiêu đề SEO đã tối ưu của 12 tour cũ) · **Mô tả SEO** (meta description; trống = lấy mô tả ngắn, cắt 158 ký tự) ·
   **Ảnh đại diện** (bắt buộc với tour mới; dùng cho thẻ + ảnh đầu trang + og:image) ·
-  **Nội dung** (TinyMCE: phần lịch trình bên dưới đoạn mở đầu).
-- Nội dung TinyMCE: "Tiêu đề mục" = `<h2 class="prose__h">` (kiểu chữ in hoa của trang tour), danh
-  sách gạch đầu dòng tự có class `ticks`. **CÓ chèn ảnh trong nội dung** (nút "Chèn ảnh", bọc
+  **Ảnh Brief Itinerary** (tuỳ chọn) · **Lịch trình** (TinyMCE, nằm trong khối thu gọn) ·
+  **Thông tin tour** (TinyMCE: Availability, What's included, What to bring, giá…).
+- Bố cục trang tour (chốt 20/12/2026, theo kiểu trang Biker/dinhnguyenbiker): đoạn mở đầu
+  `<p class="prose__lead">` = Mô tả ngắn → khối `<!-- BRIEF:BEGIN -->` gồm ảnh `.brief__img` + `<details
+  class="brief__more">` "Brief Itinerary" (đóng sẵn, bấm "+" mới mở; lịch trình nằm giữa
+  `<!-- ITIN:BEGIN/END -->`) `<!-- BRIEF:END -->` → phần Thông tin tour. Khung này sinh bởi
+  `briefHtml_`/`tourMainHtml_` trong Code.js và khớp `scripts/tour_brief.py` (script đã chạy 1 lần để
+  chuyển 12 tour cũ; ảnh brief ban đầu lấy từ ảnh có sẵn trên site, đổi trong CMS).
+- Trong ô Lịch trình, "Tiêu đề ngày" = `<h2 class="prose__day">`; trong ô Thông tin, "Tiêu đề mục" =
+  `<h2 class="prose__h">`.
+- Nội dung TinyMCE: danh sách gạch đầu dòng tự có class `ticks`. **CÓ chèn ảnh trong nội dung** (nút "Chèn ảnh", bọc
   `<figure>` + `<figcaption>`; alt = caption, trống thì = tên tour).
 - Tự sinh, không có ô nhập: khối SEO (canonical,
   OG, JSON-LD TouristTrip — giá lấy số đầu tiên đứng trước "USD"), breadcrumb, nút "Book This Trip"
@@ -124,7 +131,7 @@ Không ai tự đổi vai trò / xoá chính mình; không ai đụng được c
 
 - Nén trình duyệt: cạnh dài ≤ 1600px, JPEG 0.85. Ảnh CHƯA tải lên lúc chọn — nằm tạm trong form
   (data URL) và được gửi kèm lúc **Lưu** → cùng 1 commit với trang (không có ảnh mồ côi khi huỷ).
-- Đường dẫn: `html/assets/img/cms/tours/<id>/cover-<ts>.jpg`, `.../content-<ts>-<n>.jpg`;
+- Đường dẫn: `html/assets/img/cms/tours/<id>/cover-<ts>.jpg`, `brief-<ts>.jpg`, `.../content-<ts>-<n>.jpg`;
   `html/assets/img/cms/blog/<slug>/...` tương tự. Trong HTML lưu dạng tuyệt đối `/assets/...`.
 - Trong TinyMCE, ảnh `/...` hiển thị qua `raw.githubusercontent.com/<owner>/<repo>/<branch>/html/...`
   (editor chạy ở origin Google), đổi ngược về `/...` lúc Lưu.
